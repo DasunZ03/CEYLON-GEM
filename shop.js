@@ -1,0 +1,10 @@
+document.addEventListener("DOMContentLoaded",()=>{
+const cat=document.getElementById("category");[...new Set(gems.map(g=>g.category))].sort().forEach(c=>{const o=document.createElement("option");o.value=c;o.textContent=c;cat.appendChild(o)});
+const params=new URLSearchParams(location.search);if(params.get("category"))cat.value=params.get("category");
+const els={search:document.getElementById("search"),category:cat,min:document.getElementById("min-price"),max:document.getElementById("max-price"),sort:document.getElementById("sort")};
+function run(){let list=[...gems],q=els.search.value.toLowerCase().trim();if(q)list=list.filter(g=>(g.name+" "+g.category+" "+g.color).toLowerCase().includes(q));if(els.category.value)list=list.filter(g=>g.category===els.category.value);if(els.min.value)list=list.filter(g=>g.price>=Number(els.min.value));if(els.max.value)list=list.filter(g=>g.price<=Number(els.max.value));
+switch(els.sort.value){case"price-low":list.sort((a,b)=>a.price-b.price);break;case"price-high":list.sort((a,b)=>b.price-a.price);break;case"carat-high":list.sort((a,b)=>b.carat-a.carat);break;case"newest":list.sort((a,b)=>b.id-a.id);break;default:list.sort((a,b)=>Number(b.featured)-Number(a.featured)||a.id-b.id)}
+document.getElementById("result-count").textContent=`${list.length} gemstone${list.length===1?"":"s"} found`;renderProductGrid("shop-products",list)}
+Object.values(els).forEach(x=>x.addEventListener("input",run));Object.values(els).forEach(x=>x.addEventListener("change",run));document.getElementById("clear-filters").addEventListener("click",()=>{els.search.value="";els.category.value="";els.min.value="";els.max.value="";els.sort.value="featured";run()});
+document.getElementById("mobile-filter")?.addEventListener("click",()=>document.querySelector(".filter-panel").classList.toggle("open"));run();
+});

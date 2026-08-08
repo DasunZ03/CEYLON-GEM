@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Gemstone Guide | Ceylon Gems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"></head>
+<body><div id="site-header"></div>
+<main><section class="page-hero"><div class="container"><p class="eyebrow">LEARN BEFORE YOU BUY</p><h1>Gemstone Guide</h1><p>A simple introduction to popular Sri Lankan gem varieties.</p></div></section>
+<section class="section"><div class="container guide-grid" id="guide-grid"></div></section></main>
+<div id="site-footer"></div><script src="js/products.js"></script><script src="js/main.js"></script><script src="js/cart.js"></script><script>
+document.addEventListener("DOMContentLoaded",()=>{document.getElementById("guide-grid").innerHTML=varietyInfo.map(x=>`<article class="guide-card"><div class="guide-symbol">${x.symbol}</div><p class="eyebrow">${x.category}</p><h2>${x.name}</h2><p>${x.description}</p></article>`).join("")});
+</script></body></html>

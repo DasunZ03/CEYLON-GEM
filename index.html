@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ceylon Gems — premium Sri Lankan gemstones.">
+  <title>Ceylon Gems | Sri Lankan Gemstones</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main>
+<section class="hero video-hero">
+<div class="hero-video" aria-hidden="true">
+<iframe src="https://www.youtube.com/embed/Mv1cbFJKBfc?autoplay=1&mute=1&controls=0&loop=1&playlist=Mv1cbFJKBfc&modestbranding=1&rel=0&playsinline=1"
+title="Ceylon Gems gemstone video background" frameborder="0"
+allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+</div>
+<div class="hero-overlay"></div>
+<div class="hero-content container">
+<p class="eyebrow">AUTHENTIC CEYLON COLOUR</p>
+<h1>Where Sri Lankan<br><em>Gems</em> Meet Elegance.</h1>
+<p class="lead">Discover the colour, brilliance and heritage of Ceylon gemstones through a refined online collection built for modern gemstone buyers.</p>
+<div class="actions"><a class="btn gold" href="shop.html">Explore Collection</a><a class="btn outline" href="gem-guide.html">Learn About Gems</a></div>
+<div class="trust-row"><span>✦ Curated Collection</span><span>◇ Detailed Specifications</span><span>↗ Sri Lanka — Island of Gems</span></div>
+</div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-heading">
+      <p class="eyebrow">CURATED COLLECTION</p>
+      <h2>Featured Ceylon Gems</h2>
+      <p>Explore selected stones from our digital collection.</p>
+    </div>
+    <div id="featured-products" class="product-grid"></div>
+  </div>
+</section>
+
+<section class="story-band">
+  <div class="container story-grid">
+    <div>
+      <p class="eyebrow">CEYLON HERITAGE</p>
+      <h2>A legacy written in colour, light and stone.</h2>
+      <p>Sri Lanka is internationally known for its coloured gemstones. Our collection focuses on popular Ceylon varieties and gives each stone a clear product profile.</p>
+      <a class="btn btn-gold" href="about.html">Our Story</a>
+    </div>
+    <div class="story-image"></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-heading">
+      <p class="eyebrow">WHY CEYLON GEMS</p>
+      <h2>Designed for confident buying</h2>
+    </div>
+    <div class="feature-grid">
+      <article class="feature-card"><div class="feature-icon">✦</div><h3>Detailed Specs</h3><p>Carat, colour, clarity, cut, treatment, origin and certificate information.</p></article>
+      <article class="feature-card"><div class="feature-icon">◇</div><h3>Curated Stones</h3><p>A focused collection of popular Sri Lankan gemstone varieties.</p></article>
+      <article class="feature-card"><div class="feature-icon">↗</div><h3>Easy Ordering</h3><p>Add stones to your cart and send a complete order through WhatsApp.</p></article>
+    </div>
+  </div>
+</section>
+</main>
+
+<div id="site-footer"></div>
+<script src="js/products.js"></script>
+<script src="js/main.js"></script>
+<script src="js/cart.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  renderProductGrid("featured-products", gems.filter(g => g.featured).slice(0, 8));
+});
+</script>
+</body>
+</html>
